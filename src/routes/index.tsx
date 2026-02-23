@@ -6,28 +6,31 @@ const Products = lazy(() => import('../pages/Products'));
 const ProductDetail = lazy(() => import('../pages/ProductDetail'));
 const Cart = lazy(() => import('../pages/Cart'));
 const Login = lazy(() => import('../pages/Login'));
-
-const Loader = () => <div className="p-10 text-center font-bold">Loading...</div>;
+const SignUp = lazy(() => import('../pages/SignUp'));
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Suspense fallback={<Loader />}><Home /></Suspense>,
+    element: <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><Home /></Suspense>,
   },
   {
     path: '/products',
-    element: <Suspense fallback={<Loader />}><Products /></Suspense>,
+    element: <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><Products /></Suspense>,
   },
   {
     path: '/product/:id',
-    element: <Suspense fallback={<Loader />}><ProductDetail /></Suspense>,
+    element: <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><ProductDetail /></Suspense>,
   },
   {
     path: '/cart',
-    element: <Suspense fallback={<Loader />}><Cart /></Suspense>,
+    element: <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><Cart /></Suspense>,
   },
   {
     path: '/login',
-    element: <Suspense fallback={<Loader />}><Login /></Suspense>,
+    element: <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><Login /></Suspense>,
+  },
+  {
+    path: '/signup',
+    element: <Suspense fallback={<div className="p-10 text-center font-bold">Loading...</div>}><SignUp /></Suspense>,
   },
 ]);

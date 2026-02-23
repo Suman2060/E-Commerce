@@ -1,14 +1,14 @@
-// 📄 src/pages/ProductDetail.tsx
 
-import { useEffect, useState } from "react";
+
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../store";
 import { addToCart } from "../store/CartSlice";
-import api from "../services/api";
-import type { Product } from "../type/product";
+import { useProduct } from "../hooks/useProduct";
 import Button from "../components/ui/Button";
 import ProductSkeleton from "../components/ProductSkeleton";
+import RatingBreakdown from "../components/RatingBreakdown";
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -18,24 +18,9 @@ const ProductDetail = () => {
   // Check if user is authenticated
   const { isAuthenticated } = useSelector((state: RootState) => state.auth);
 
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  // Use Custom Hook for product data
+  const { product, loading, error } = useProduct(id);
   const [added, setAdded] = useState(false);
-
-  useEffect(() => {
-    const fetchProduct = async () => {
-      try {
-        const response = await api.get<Product>(`/products/${id}`);
-        setProduct(response.data);
-      } catch (_err) {
-        setError("Could not load product, please try again.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProduct();
-  }, [id]);
 
   const handleAddToCart = () => {
     if (!product) return;
@@ -129,6 +114,22 @@ const ProductDetail = () => {
 
         </div>
       </div>
+
+      {/* Rating Breakdown Section */}
+      <section className="mt-16 max-w-2xl">
+        <h2 className="text-2xl font-black text-slate-800 mb-8">Customer Reviews</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+          <RatingBreakdown rate={product.rating.rate} count={product.rating.count} />
+
+          <div className="flex flex-col gap-4">
+            <h3 className="font-bold text-slate-800">Review this product</h3>
+            <p className="text-slate-500 text-sm">
+              Share your thoughts with other customers. We would love to hear your feedback on this {product.category} item.
+            </p>
+            <Button variant="outline" className="w-fit">Submit Feedback</Button>
+          </div>
+        </div>
+      </section>
     </main>
   );
 };

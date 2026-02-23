@@ -20,6 +20,7 @@ const saveCartToStorage = (items: CartItem[]): void => {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
   } catch {
+    // Ignore error
   }
 };
 

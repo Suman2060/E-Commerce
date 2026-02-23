@@ -2,8 +2,8 @@
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { AuthState, LoginCredentials } from "../type/product";
-import { loginUser, logoutUser, getStoredToken } from "../services/Authservice";
+import type { AuthState, LoginCredentials, SignUpCredentials } from "../type/product";
+import { loginUser, logoutUser, getStoredToken, signupUser } from "../services/Authservice";
 
 // Async login thunk
 export const loginThunk = createAsyncThunk(
@@ -12,8 +12,21 @@ export const loginThunk = createAsyncThunk(
     try {
       const token = await loginUser(credentials);
       return token;
-    } catch (_err) {
+    } catch {
       return rejectWithValue("Invalid username or password.");
+    }
+  }
+);
+
+// Async signup thunk
+export const signupThunk = createAsyncThunk(
+  "auth/signup",
+  async (credentials: SignUpCredentials, { rejectWithValue }) => {
+    try {
+      await signupUser(credentials);
+      return "Success";
+    } catch {
+      return rejectWithValue("Failed to create account. Please try again.");
     }
   }
 );
@@ -57,6 +70,17 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload as string;
         state.isAuthenticated = false;
+      })
+      .addCase(signupThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(signupThunk.fulfilled, (state) => {
+        state.loading = false;
+      })
+      .addCase(signupThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload as string;
       });
   },
 });

@@ -1,0 +1,30 @@
+ts-jest[config] (WARN) message TS151001: If you have issues related to imports, you should consider setting `esModuleInterop` to `true` in your TypeScript configuration file (usually `tsconfig.json`). See https://blogs.msdn.microsoft.com/typescript/2018/01/31/announcing-typescript-2-7/#easier-ecmascript-module-interoperability for more information.
+FAIL ./app.test.ts
+  E-Commerce Core Tests
+    ├ù User should receive a token with valid credentials (578 ms)
+    ÔêÜ Cart total should correctly sum items
+    ÔêÜ Accessing user cart should fail without a valid token (481 ms)
+
+  ÔùÅ E-Commerce Core Tests ÔÇ║ User should receive a token with valid credentials
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 201
+
+       9 |             password: '83r5^_'
+      10 |         });
+    > 11 |         expect(res.status).toBe(200);
+         |                            ^
+      12 |         expect(res.data).toHaveProperty('token');
+      13 |     });
+      14 |
+
+      at app.test.ts:11:28
+      at fulfilled (app.test.ts:5:58)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        1.519 s, estimated 2 s
+Ran all test suites.

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import type { AppDispatch, RootState } from "../store";
 import { loginThunk, clearError } from "../store/AuthSlice";
 import Button from "../components/ui/Button";
@@ -10,6 +10,8 @@ import Button from "../components/ui/Button";
 const Login = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMessage = location.state?.message;
 
   const { loading, error, isAuthenticated } = useSelector(
     (state: RootState) => state.auth
@@ -68,7 +70,7 @@ const Login = () => {
   };
 
   return (
-    <main className="min-h-[80vh] flex items-center justify-center px-4">
+    <main className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
 
@@ -80,12 +82,21 @@ const Login = () => {
             </p>
           </div>
 
+          {/* Success message from signup */}
+          {successMessage && (
+            <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 mb-6 text-xs text-emerald-700">
+              <p className="font-semibold">{successMessage}</p>
+            </div>
+          )}
+
           {/* Test credentials hint */}
-          <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-3 mb-6 text-xs text-indigo-700">
-            <p className="font-bold mb-1">Test credentials:</p>
-            <p>Username: <span className="font-mono">mor_2314</span></p>
-            <p>Password: <span className="font-mono">83r5^_</span></p>
-          </div>
+          {!successMessage && (
+            <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-3 mb-6 text-xs text-indigo-700">
+              <p className="font-bold mb-1">Test credentials:</p>
+              <p>Username: <span className="font-mono">mor_2314</span></p>
+              <p>Password: <span className="font-mono">83r5^_</span></p>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
 
@@ -144,6 +155,14 @@ const Login = () => {
             <Button variant="primary" isLoading={loading} className="w-full py-2.5 mt-2">
               {loading ? "Signing in..." : "Sign In"}
             </Button>
+
+            {/* Signup link */}
+            <p className="text-center text-sm text-slate-500 mt-2">
+              Don't have an account?{" "}
+              <Link to="/signup" className="text-indigo-600 font-semibold hover:underline">
+                Sign Up
+              </Link>
+            </p>
 
           </form>
         </div>

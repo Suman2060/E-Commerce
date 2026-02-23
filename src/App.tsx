@@ -5,12 +5,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "./store";
 import { Navbar } from "./components/Navbar";
-import ProtectedRoute from "./routes/ProtectedRoute";
+import ProtectedRoute from "./routes/Protectedroute";
 
 // Public pages — loaded immediately
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
 
 // Lazy loaded pages — only downloaded when visited
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
@@ -38,6 +39,7 @@ const App = () => {
                 <Route path="/" element={<Home />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<SignUp />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
 
                 {/* Protected Routes — redirect to /login if not authenticated */}

@@ -1,13 +1,14 @@
 // 📄 src/components/Navbar.tsx
 
 import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';       
-import type { RootState } from '../store';          
+import { useSelector } from 'react-redux';
+import type { RootState } from '../store';
+import { useAuth } from '../hooks/useAuth';
 import Button from './ui/Button';
 
 export const Navbar = () => {
+  const { isAuthenticated, logout } = useAuth();
 
- 
   const cartCount = useSelector((state: RootState) =>
     state.cart.items.reduce((total, item) => total + item.quantity, 0)
   );
@@ -53,10 +54,7 @@ export const Navbar = () => {
               />
             </svg>
 
-            {/* 
-              Badge — only shows when cartCount > 0
-              The && operator means: "only render this if cartCount > 0"
-            */}
+            {/* Badge */}
             {cartCount > 0 && (
               <span className="absolute -top-2 -right-2 bg-indigo-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                 {cartCount}
@@ -64,12 +62,22 @@ export const Navbar = () => {
             )}
           </Link>
 
-          {/* Login Button */}
-          <Link to="/login">
-            <Button variant="secondary" className="text-sm px-4 py-1.5">
-              Login
+          {/* Auth Button */}
+          {isAuthenticated ? (
+            <Button
+              variant="secondary"
+              className="text-sm px-4 py-1.5"
+              onClick={logout}
+            >
+              Logout
             </Button>
-          </Link>
+          ) : (
+            <Link to="/login">
+              <Button variant="secondary" className="text-sm px-4 py-1.5">
+                Login
+              </Button>
+            </Link>
+          )}
 
         </div>
       </div>

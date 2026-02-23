@@ -34,6 +34,12 @@ export interface LoginCredentials {
     password: string
 }
 
+export interface SignUpCredentials {
+    email: string;
+    username: string;
+    password: string;
+}
+
 export interface AuthResponse {
     token: string
 }
